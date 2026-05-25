@@ -1,0 +1,15 @@
+# Node
+node_modules/
+out/
+
+# VS Code
+.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Package
+*.vsix

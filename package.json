@@ -1,0 +1,97 @@
+{
+  "name": "lightweight-project-selector",
+  "displayName": "Lightweight Project Selector",
+  "description": "Lightweight JetBrains-style project switcher. Switch recent projects via status bar or Ctrl+Alt+P.",
+  "version": "1.0.0",
+  "publisher": "alexanderkoch",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexanderkochdev/vscode-project-selector"
+  },
+  "bugs": {
+    "url": "https://github.com/alexanderkochdev/vscode-project-selector/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "assets/logo.png",
+  "keywords": [
+    "project",
+    "switcher",
+    "jetbrains",
+    "recent",
+    "quick",
+    "open"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "projectSelector.switchProject",
+        "title": "Project Selector: Switch Project"
+      }
+    ],
+    "configuration": {
+      "title": "Project Selector",
+      "properties": {
+        "projectSelector.defaultBehavior": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "currentWindow",
+            "newWindow"
+          ],
+          "default": "ask",
+          "description": "Default behavior when switching projects: 'ask' to always prompt, 'currentWindow' to always open in current window, 'newWindow' to always open in a new window."
+        },
+        "projectSelector.rememberChoice": {
+          "type": "boolean",
+          "default": false,
+          "description": "Remember your last choice and skip the dialog next time."
+        },
+        "projectSelector.showHeaderBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the project name in the status bar (bottom-left)."
+        },
+        "projectSelector.maxRecentProjects": {
+          "type": "number",
+          "default": 20,
+          "minimum": 5,
+          "maximum": 100,
+          "description": "Maximum number of recent projects to show in the switcher."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "projectSelector.switchProject",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p",
+        "when": "!editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "eslint": "^8.50.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0"
+  }
+}
